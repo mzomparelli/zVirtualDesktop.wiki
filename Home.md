@@ -1,7 +1,7 @@
 Updated interfaces in Windows 10 build 17134 and 17661
 
-**Build 17134**
-**IApplicationView**
+**Build 17134**  
+**IApplicationView**  
 
 ```
 	[ComImport]
@@ -108,8 +108,8 @@ Updated interfaces in Windows 10 build 17134 and 17661
 	}
 ```
 
-**Build 17661**
-**IApplicationView & IApplicationViewCollection**
+**Build 17661**  
+**IApplicationView & IApplicationViewCollection**  
 
 ```
 	[ComImport]
