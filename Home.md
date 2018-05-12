@@ -1,4 +1,4 @@
-Updated interfaces in Windows 10 build 17134 and 17661
+Updated interfaces in Windows 10 build 17134, 17661, and 17666
 
 **Build 17134**  
 **IApplicationView**  
