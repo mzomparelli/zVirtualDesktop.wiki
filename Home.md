@@ -189,7 +189,7 @@ Updated interfaces in Windows 10 build 17134, 17661, and 17666
 
 		int Flash();
 
-		int GetRootSwitchableOwner(out IApplicationView1803 rootSwitchableOwner);
+		int GetRootSwitchableOwner(out IApplicationView rootSwitchableOwner);
 
 		int EnumerateOwnershipTree(out IObjectArray ownershipTree);
 
@@ -338,7 +338,7 @@ Updated interfaces in Windows 10 build 17134, 17661, and 17666
 
 		int Flash();
 
-		int GetRootSwitchableOwner(out IApplicationView1803 rootSwitchableOwner);
+		int GetRootSwitchableOwner(out IApplicationView rootSwitchableOwner);
 
 		int EnumerateOwnershipTree(out IObjectArray ownershipTree);
 
