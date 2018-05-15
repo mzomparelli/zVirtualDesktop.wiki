@@ -363,13 +363,13 @@ Updated interfaces in Windows 10 build 17134, 17661, and 17666
 
 		int Unknown10(int unknown); //17666
 
-		int Unknown5(); //17134
+		int Unknown5(); //17661
 
-		int Unknown6(out int unknown); //17134
+		int Unknown6(out int unknown); //17661
 
-		int Unknown7(int unknown); //17134
+		int Unknown7(int unknown); //17661
 
-		int Unknown8(int unknownX, int unknownY); //17134
+		int Unknown8(int unknownX, int unknownY); //17661
 
 		int Unknown11(int unknown); //17666
 
