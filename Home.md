@@ -7,7 +7,7 @@ Please let me know if you find any errors here or you know the names of the unkn
 	    [ComImport]
     	[Guid("094afe11-44f2-4ba0-976f-29a97e263ee0")]
     	[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    	internal interface IVirtualDesktopManagerInternal_20257
+    	internal interface IVirtualDesktopManagerInternal
     	{
     		int Unknown3(string s);
     
