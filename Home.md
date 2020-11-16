@@ -1,410 +1,87 @@
-Updated interfaces in Windows 10 build 17134, 17661, and 17666
+Updated interfaces in Windows 10 build 20257
 
-**Build 17134**  
-**IApplicationView**  
+**IVirtualDesktopManagerInternal**  
 
-```
-	[ComImport]
-	[Guid("871F602A-2B58-42B4-8C4B-6C43D642C06F")]
-	[InterfaceType(ComInterfaceType.InterfaceIsIInspectable)]
-	public interface IApplicationView
-	{
-		int SetFocus();
+`[ComImport]`
+	`[Guid("094afe11-44f2-4ba0-976f-29a97e263ee0")]`
+	`[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]`
+	`internal interface IVirtualDesktopManagerInternal_20257`
+	`{`
+		`int Unknown3(string desktopName);`
 
-		int SwitchTo();
+		`void MoveViewToDesktop(IApplicationView pView, IVirtualDesktop desktop);`
 
-		int TryInvokeBack(ref IntPtr /* IAsyncCallback* */ callback);
+		`bool CanViewMoveDesktops(IApplicationView pView);`
 
-		int GetThumbnailWindow(out IntPtr hwnd);
+		`IVirtualDesktop GetCurrentDesktop(string s);`
 
-		int GetMonitor(out IntPtr /* IImmersiveMonitor */ immersiveMonitor);
+		`IObjectArray GetDesktops(string s);`
 
-		int GetVisibility(out int visibility);
+		`IVirtualDesktop GetAdjacentDesktop(IVirtualDesktop pDesktopReference, AdjacentDesktop uDirection);`
 
-		int SetCloak(APPLICATION_VIEW_CLOAK_TYPE cloakType, int unknown);
+		`void SwitchDesktop(string s, IVirtualDesktop desktop);`
 
-		int GetPosition(ref Guid guid /* GUID for IApplicationViewPosition */, out IntPtr /* IApplicationViewPosition** */ position);
+		`IVirtualDesktop CreateDesktopW(string name);`
 
-		int SetPosition(ref IntPtr /* IApplicationViewPosition* */ position);
+		`void RemoveDesktop(IVirtualDesktop pRemove, IVirtualDesktop pFallbackDesktop);`
 
-		int InsertAfterWindow(IntPtr hwnd);
+		`IVirtualDesktop FindDesktop(ref Guid desktopId);`
 
-		int GetExtendedFramePosition(out Rect rect);
+		`void Unknown1(IVirtualDesktop desktop, out IObjectArray out1, out IObjectArray out2);`
 
-		int GetAppUserModelId([MarshalAs(UnmanagedType.LPWStr)] out string id);
+		`void SetName(IVirtualDesktop desktop, string name);`
 
-		int SetAppUserModelId(string id);
+		`void Unknown2(IApplicationView pView1, IApplicationView pView2);`
 
-		int IsEqualByAppUserModelId(string id, out int result);
+		`int GetCount();`
 
-		int GetViewState(out int state);
+	`}`
 
-		int SetViewState(int state);
+**IVirtualDesktop**
 
-		int GetNeediness(out int neediness);
+`[ComImport]`
+	`[Guid("62fdf88b-11ca-4afb-8bd8-2296dfae49e2")]`
+	`[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]`
+	`public interface IVirtualDesktop`
+	`{`
+		`bool IsViewVisible(object pView);`
 
-		int GetLastActivationTimestamp(out long timestamp);
+		`Guid GetID();`
 
-		int SetLastActivationTimestamp(long timestamp);
+		`void GetName([MarshalAs(UnmanagedType.HString)] out string name);`
 
-		int GetVirtualDesktopId(out Guid guid);
+		`int Unknown1();`
 
-		int SetVirtualDesktopId(ref Guid guid);
+	`}`
 
-		int GetShowInSwitchers(out int flag);
+**IVirtualDesktopNotification**
 
-		int SetShowInSwitchers(int flag);
+`[ComImport]`
+	`[Guid("f3163e11-6b04-433c-a64b-6f82c9094257")]`
+	`[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]`
+	`public interface IVirtualDesktopNotification`
+	`{`
+		`void VirtualDesktopCreated(IVirtualDesktop pDesktop);`
 
-		int GetScaleFactor(out int factor);
+		`void VirtualDesktopDestroyBegin(IVirtualDesktop pDesktopDestroyed, IVirtualDesktop pDesktopFallback);`
 
-		int CanReceiveInput(out bool canReceiveInput);
+		`void VirtualDesktopDestroyFailed(IVirtualDesktop pDesktopDestroyed, IVirtualDesktop pDesktopFallback);`
 
-		int GetCompatibilityPolicyType(out APPLICATION_VIEW_COMPATIBILITY_POLICY flags);
+		`void VirtualDesktopDestroyed(IVirtualDesktop pDesktopDestroyed, IVirtualDesktop pDesktopFallback);`
 
-		int SetCompatibilityPolicyType(APPLICATION_VIEW_COMPATIBILITY_POLICY flags);
+		`void Unknown2(int i);`
 
-		int GetSizeConstraints(IntPtr /* IImmersiveMonitor* */ monitor, out Size size1, out Size size2);
+		`void Unknown1(IVirtualDesktop pDesktop, [MarshalAs(UnmanagedType.HString)] string s);`
 
-		int GetSizeConstraintsForDpi(int uint1, out Size size1, out Size size2);
+		`void ViewVirtualDesktopChanged(IntPtr pView);`
 
-		int SetSizeConstraintsForDpi(ref int uint1, ref Size size1, ref Size size2);
+		`void CurrentVirtualDesktopChanged(IVirtualDesktop pDesktopOld, IVirtualDesktop pDesktopNew);`
+	`}`
 
-		int OnMinSizePreferencesUpdated(IntPtr hwnd);
 
-		int ApplyOperation(ref IntPtr /* IApplicationViewOperation* */ operation);
 
-		int IsTray(out bool isTray);
 
-		int IsInHighZOrderBand(out bool isInHighZOrderBand);
 
-		int IsSplashScreenPresented(out bool isSplashScreenPresented);
 
-		int Flash();
 
-		int GetRootSwitchableOwner(out IApplicationView rootSwitchableOwner);
 
-		int EnumerateOwnershipTree(out IObjectArray ownershipTree);
-
-		int GetEnterpriseId([MarshalAs(UnmanagedType.LPWStr)] out string enterpriseId);
-
-		int IsMirrored(out bool isMirrored);
-
-		//These have been removed in 1803
-		//int GetPositionPriority(out IntPtr /* IShellPositionerPriority** */ priority);
-		//int SetPositionPriority(IntPtr /* IShellPositionerPriority* */ priority);
-		//int QuerySizeConstraintsFromApp();
-
-
-		//new in 1803
-
-		int Unknown1(out int unknown);
-
-		int Unknown2(out UNKNOWN unknown);
-
-		int Unknown3(out int unknown);
-
-		int Unknown4(int unknown);
-
-	}
-```
-
-**Build 17661**  
-**IApplicationView & IApplicationViewCollection**  
-
-```
-	[ComImport]
-	[Guid("ca55f183-de6b-43ce-912f-36092ee72bd8")]
-	[InterfaceType(ComInterfaceType.InterfaceIsIInspectable)]
-	public interface IApplicationView
-	{
-		int SetFocus();
-
-		int SwitchTo();
-
-		int TryInvokeBack(ref IntPtr /* IAsyncCallback* */ callback);
-
-		int GetThumbnailWindow(out IntPtr hwnd);
-
-		int GetMonitor(out IntPtr /* IImmersiveMonitor */ immersiveMonitor);
-
-		int GetVisibility(out int visibility);
-
-		int SetCloak(APPLICATION_VIEW_CLOAK_TYPE cloakType, int unknown);
-
-		int GetPosition(ref Guid guid /* GUID for IApplicationViewPosition */, out IntPtr /* IApplicationViewPosition** */ position);
-
-		int SetPosition(ref IntPtr /* IApplicationViewPosition* */ position);
-
-		int InsertAfterWindow(IntPtr hwnd);
-
-		int GetExtendedFramePosition(out Rect rect);
-
-		int GetAppUserModelId([MarshalAs(UnmanagedType.LPWStr)] out string id);
-
-		int SetAppUserModelId(string id);
-
-		int IsEqualByAppUserModelId(string id, out int result);
-
-		int GetViewState(out int state);
-
-		int SetViewState(int state);
-
-		int GetNeediness(out int neediness);
-
-		int GetLastActivationTimestamp(out long timestamp);
-
-		int SetLastActivationTimestamp(long timestamp);
-
-		int GetVirtualDesktopId(out Guid guid);
-
-		int SetVirtualDesktopId(ref Guid guid);
-
-		int GetShowInSwitchers(out int flag);
-
-		int SetShowInSwitchers(int flag);
-
-		int GetScaleFactor(out int factor);
-
-		int CanReceiveInput(out bool canReceiveInput);
-
-		int GetCompatibilityPolicyType(out APPLICATION_VIEW_COMPATIBILITY_POLICY flags);
-
-		int SetCompatibilityPolicyType(APPLICATION_VIEW_COMPATIBILITY_POLICY flags);
-
-		int GetSizeConstraints(IntPtr /* IImmersiveMonitor* */ monitor, out Size size1, out Size size2);
-
-		int GetSizeConstraintsForDpi(int uint1, out Size size1, out Size size2);
-
-		int SetSizeConstraintsForDpi(ref int uint1, ref Size size1, ref Size size2);
-
-		int OnMinSizePreferencesUpdated(IntPtr hwnd);
-
-		int ApplyOperation(ref IntPtr /* IApplicationViewOperation* */ operation);
-
-		int IsTray(out bool isTray);
-
-		int IsInHighZOrderBand(out bool isInHighZOrderBand);
-
-		int IsSplashScreenPresented(out bool isSplashScreenPresented);
-
-		int Flash();
-
-		int GetRootSwitchableOwner(out IApplicationView rootSwitchableOwner);
-
-		int EnumerateOwnershipTree(out IObjectArray ownershipTree);
-
-		int GetEnterpriseId([MarshalAs(UnmanagedType.LPWStr)] out string enterpriseId);
-
-		int IsMirrored(out bool isMirrored);
-
-		//These have been removed in 1803
-		//int GetPositionPriority(out IntPtr /* IShellPositionerPriority** */ priority);
-		//int SetPositionPriority(IntPtr /* IShellPositionerPriority* */ priority);
-		//int QuerySizeConstraintsFromApp();		
-
-		int Unknown1(out int unknown);
-
-		int Unknown2(out int unknown);
-
-		int Unknown3(out int unknown);
-
-		int Unknown4(int unknown);
-
-		//new in 17661
-
-		int Unknown5();
-
-		int Unknown6(out int unknown);
-
-		int Unknown7(int unknown);
-
-		int Unknown8(int unknownX, int unknownY);
-
-	}
-
-
-	[ComImport]
-	[Guid("1841c6d7-4f9d-42c0-af41-8747538f10e5")]
-	[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-	public interface IApplicationViewCollection
-	{
-		int GetViews(out IObjectArray array);
-
-		int GetViewsByZOrder(out IObjectArray array);
-
-		int GetViewsByAppUserModelId(string id, out IObjectArray array);
-
-		int GetViewForHwnd(IntPtr hwnd, out IApplicationView view);
-
-		int GetViewForApplication(object application, out IApplicationView view);
-
-		int GetViewForAppUserModelId(string id, out IApplicationView view);
-
-		int GetViewInFocus(out IntPtr view);
-
-		int Unknown1(out IntPtr view);
-
-		void outreshCollection();
-
-		int RegisterForApplicationViewChanges(object listener, out int cookie);
-
-		Removed
-		//int RegisterForApplicationViewPositionChanges(object listener, out int cookie);
-
-		int UnregisterForApplicationViewChanges(int cookie);
-	}
-```
-
-
-**Build 17666**  
-**IApplicationView & IApplicationViewCollection**  
-
-```
-		//17666
-	[ComImport]
-	[Guid("372e1d3b-38d3-42e4-a15b-8ab2b178f513")]
-	[InterfaceType(ComInterfaceType.InterfaceIsIInspectable)]
-	public interface IApplicationView
-	{
-		int SetFocus();
-
-		int SwitchTo();
-
-		int TryInvokeBack(ref IntPtr /* IAsyncCallback* */ callback);
-
-		int GetThumbnailWindow(out IntPtr hwnd);
-
-		int GetMonitor(out IntPtr /* IImmersiveMonitor */ immersiveMonitor);
-
-		int GetVisibility(out int visibility);
-
-		int SetCloak(APPLICATION_VIEW_CLOAK_TYPE cloakType, int unknown);
-
-		int GetPosition(ref Guid guid /* GUID for IApplicationViewPosition */, out IntPtr /* IApplicationViewPosition** */ position);
-
-		int SetPosition(ref IntPtr /* IApplicationViewPosition* */ position);
-
-		int InsertAfterWindow(IntPtr hwnd);
-
-		int GetExtendedFramePosition(out Rect rect);
-
-		int GetAppUserModelId([MarshalAs(UnmanagedType.LPWStr)] out string id);
-
-		int SetAppUserModelId(string id);
-
-		int IsEqualByAppUserModelId(string id, out int result);
-
-		int GetViewState(out int state);
-
-		int SetViewState(int state);
-
-		int GetNeediness(out int neediness);
-
-		int GetLastActivationTimestamp(out long timestamp);
-
-		int SetLastActivationTimestamp(long timestamp);
-
-		int GetVirtualDesktopId(out Guid guid);
-
-		int SetVirtualDesktopId(ref Guid guid);
-
-		int GetShowInSwitchers(out int flag);
-
-		int SetShowInSwitchers(int flag);
-
-		int GetScaleFactor(out int factor);
-
-		int CanReceiveInput(out bool canReceiveInput);
-
-		int GetCompatibilityPolicyType(out APPLICATION_VIEW_COMPATIBILITY_POLICY flags);
-
-		int SetCompatibilityPolicyType(APPLICATION_VIEW_COMPATIBILITY_POLICY flags);
-
-		int GetSizeConstraints(IntPtr /* IImmersiveMonitor* */ monitor, out Size size1, out Size size2);
-
-		int GetSizeConstraintsForDpi(int uint1, out Size size1, out Size size2);
-
-		int SetSizeConstraintsForDpi(ref int uint1, ref Size size1, ref Size size2);
-
-		int OnMinSizePreferencesUpdated(IntPtr hwnd);
-
-		int ApplyOperation(ref IntPtr /* IApplicationViewOperation* */ operation);
-
-		int IsTray(out bool isTray);
-
-		int IsInHighZOrderBand(out bool isInHighZOrderBand);
-
-		int IsSplashScreenPresented(out bool isSplashScreenPresented);
-
-		int Flash();
-
-		int GetRootSwitchableOwner(out IApplicationView rootSwitchableOwner);
-
-		int EnumerateOwnershipTree(out IObjectArray ownershipTree);
-
-		int GetEnterpriseId([MarshalAs(UnmanagedType.LPWStr)] out string enterpriseId);
-
-		int IsMirrored(out bool isMirrored);
-
-		//These have been removed in 17134
-		//int GetPositionPriority(out IntPtr /* IShellPositionerPriority** */ priority);
-		//int SetPositionPriority(IntPtr /* IShellPositionerPriority* */ priority);
-		//int QuerySizeConstraintsFromApp();		
-
-		int Unknown1(out int unknown); //17134
-
-		int Unknown2(out int unknown); //17134
-
-		int Unknown3(out int unknown); //17134
-
-		int Unknown4(int unknown); //17134
-
-		int Unknown9(out int unknown); //17666
-
-		int Unknown10(int unknown); //17666
-
-		int Unknown5(); //17661
-
-		int Unknown6(out int unknown); //17661
-
-		int Unknown7(int unknown); //17661
-
-		int Unknown8(int unknownX, int unknownY); //17661
-
-		int Unknown11(int unknown); //17666
-
-		int Unknown12(out Size size1); //17666
-
-	}
-
-
-		[ComImport]
-	[Guid("1841c6d7-4f9d-42c0-af41-8747538f10e5")]
-	[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-	public interface IApplicationViewCollection
-	{
-		int GetViews(out IObjectArray array);
-
-		int GetViewsByZOrder(out IObjectArray array);
-
-		int GetViewsByAppUserModelId(string id, out IObjectArray array);
-
-		int GetViewForHwnd(IntPtr hwnd, out IApplicationView view);
-
-		int GetViewForApplication(object application, out IApplicationView view);
-
-		int GetViewForAppUserModelId(string id, out IApplicationView view);
-
-		int GetViewInFocus(out IntPtr view);
-
-		int Unknown1(out IntPtr view);
-
-		void outreshCollection();
-
-		int RegisterForApplicationViewChanges(object listener, out int cookie);
-
-		//int RegisterForApplicationViewPositionChanges(object listener, out int cookie); //Removed in 17661
-
-		int UnregisterForApplicationViewChanges(int cookie);
-	}
-```
