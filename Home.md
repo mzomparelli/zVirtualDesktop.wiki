@@ -1,5 +1,5 @@
 
-Updated interfaces in Windows 10 build 20257
+Updated interfaces in Windows 10 build 20257  
 Please let me know if you find any errors here or you know the names of the unknown methods.
 
 **IVirtualDesktopManagerInternal**  
